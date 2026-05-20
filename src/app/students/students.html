@@ -1,0 +1,131 @@
+<div class="container mt-5" style="background-color: #f8f9fa; border-radius: 8px;">  
+
+  <h1 class="text-center mb-4">
+    Student Management System
+  </h1>
+
+  <div class="card p-4 shadow">
+
+    <input
+      type="text"
+      class="form-control mb-3"
+      placeholder="Enter Student Name"
+      [(ngModel)]="studentName"
+    >
+
+    <input
+    type="number"
+    class="form-control mb-3"
+    placeholder="Enter Age"
+    [(ngModel)]="studentAge"
+    >
+
+    <input
+    type="date"
+    class="form-control mb-3"
+    placeholder="Enter DOB"
+    [(ngModel)]="studentdob"
+    >
+    <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Enter Contact Details"
+    [(ngModel)]="studentContact"
+    >
+    <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Enter Course"
+    [(ngModel)]="studentCourse"
+    >
+
+<label class="choose-text">Choose Image</label>
+  <input 
+  type="file"
+  class="form-control mb-3"
+  accept="image/jpg, image/png"
+  (change)="onImageSelected($event)"/>
+
+    <button
+      class="btn btn-primary"
+      (click)="addStudent()"
+    >
+
+      {{ editIndex === null ? 'Add Student' : 'Update Student' }}
+
+    </button>
+
+  </div>
+
+  <h6 class="text-center mt-4 text-muted">
+  {{ students.length === 0 ? 'No students added yet.' : 'Click on student name to view details' }}
+  </h6>
+
+
+  <div class="mt-4">
+
+    <div
+      class="card p-3 mb-3"
+      *ngFor="let student of students; let i = index"
+    >
+
+      <div class="d-flex justify-content-between align-items-center">
+        
+
+        <h5
+            style="cursor:pointer"
+            class="text-primary"
+            (click)="toggleStudent(student)"
+            >
+            {{ student.name }}    </h5>
+
+            
+
+          <button id="Edit"
+            class="btn btn-warning me-2"
+            (click)="editStudent(i)"
+          >
+            Edit
+          </button>
+
+          <button
+            class="btn btn-danger"
+            (click)="deleteStudent(i)"
+          >
+            Delete
+          </button>
+
+      </div>
+
+    </div>
+
+  </div>
+  <div #detailCard>
+  <div class="card p-4 mt-4 shadow text-start" *ngIf="selectedStudent">
+
+  <h2 class="mb-3">Student Details</h2>
+
+  <div class="d-flex justify-content-between align-items-start">
+
+    <!-- LEFT SIDE TEXT -->
+    <div>
+      <p><strong>Name:</strong> {{ selectedStudent.name }}</p>
+      <p><strong>Age:</strong> {{ selectedStudent.age }}</p>
+      <p><strong>DOB:</strong> {{ selectedStudent.dob }}</p>
+      <p><strong>Contact:</strong> {{ selectedStudent.contact }}</p>
+      <p><strong>Course:</strong> {{ selectedStudent.course }}</p>
+    </div>
+
+    <!-- RIGHT SIDE IMAGE -->
+    <img
+      width="140"
+      height="140"
+      class="rounded shadow ms-4"
+      [src]="selectedStudent?.img || studentimg"
+    />
+
+        </div>
+    </div>
+
+</div>
+
